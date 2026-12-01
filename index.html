@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГеоЗерттеу 10 — Геосаясат · Елтану · Ғаламдық мәселелер</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1c1f24; --muted:#636a75; --line:#e3e1da;
+  --V:#1f4fbf; --VI:#0e7468; --VII:#b4570d; --ok:#1f8a4c; --bad:#c23a2b;
+  --accent:var(--V); --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.2px;cursor:pointer}
+.brand span{color:var(--V)}
+.who{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:#bdb9ad}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:5px 10px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0}
+h1{font-size:26px;margin:6px 0 4px} h2{font-size:20px;margin:4px 0 10px} h3{font-size:16px;margin:14px 0 6px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.sec{border-top:5px solid var(--c);}
+.sec .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.6px}
+.group{font-weight:700;font-size:13px;color:var(--muted);margin:14px 0 4px}
+.par{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:9px;cursor:pointer}
+.par:hover{background:#f1efe9}
+.par .num{min-width:42px;font-weight:700;color:var(--c);font-size:14px}
+.par .t{font-size:14px;flex:1}
+.badge{font-size:11px;padding:2px 7px;border-radius:20px;background:#efece4;color:var(--muted);white-space:nowrap}
+.badge.pilot{background:var(--c);color:#fff}
+.badge.done{background:var(--ok);color:#fff}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.steps div{flex:1;min-width:80px;font-size:12px;text-align:center;padding:6px 4px;border-radius:8px;background:#ece9e1;color:var(--muted)}
+.steps div.on{background:var(--accent);color:#fff;font-weight:700}
+.steps div.past{background:#d7e6dc;color:#1d5c38}
+.problem{font-size:20px;font-weight:700;border-left:5px solid var(--accent);padding:6px 14px;margin:8px 0 14px}
+textarea,input[type=text],input[type=number],input[type=password],input[type=url]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.concept{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fbfaf7}
+.concept b{display:block}
+.concept .d{display:none;margin-top:6px;font-size:14px}
+.concept.open .d{display:block}
+.concept.open{border-color:var(--accent)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.opt:hover{border-color:#bdb9ad}
+.opt.right{border-color:var(--ok);background:#e9f6ee}
+.opt.wrong{border-color:var(--bad);background:#fbeceb}
+.fb{font-size:14px;margin-top:6px}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.barrow{display:grid;grid-template-columns:120px 1fr 90px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bar{height:18px;border-radius:5px;background:var(--accent)}
+.bar.g{background:#c9c4b6}
+.track{background:#f0ede6;border-radius:5px;overflow:hidden}
+.meter{margin:8px 0}
+.meter .lbl{display:flex;justify-content:space-between;font-size:14px}
+.chat{border:1px solid var(--line);border-radius:12px;height:320px;overflow:auto;padding:12px;background:#fbfaf7}
+.msg{max-width:85%;padding:8px 12px;border-radius:12px;margin:6px 0;font-size:15px;white-space:pre-wrap}
+.msg.ai{background:#fff;border:1px solid var(--line)}
+.msg.me{background:var(--accent);color:#fff;margin-left:auto}
+.likert{display:flex;gap:6px;margin:4px 0 12px}
+.likert button{width:44px;height:38px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.likert button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.note{font-size:13px;background:#fff8e6;border:1px solid #f0dfb0;border-radius:10px;padding:8px 12px;margin:10px 0}
+.hidden{display:none}
+input[type=range]{width:100%}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" onclick="go('home')">Гео<span>Зерттеу</span> 10</div>
+  <div class="who" id="who"></div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script>
+/* =========================================================
+   ГеоЗерттеу 10 — оқулық бөлімдері бойынша зерттеушілік платформа
+   V Геосаясат · VI Елтану · VII Адамзаттың ғаламдық мәселелері
+   Барлық оқушы әрекеті log() арқылы жазылып, Google Apps Script-ке жіберіледі.
+   ========================================================= */
+
+// ---------- 1. Баптаулар ----------
+const DEFAULT_CONFIG = {
+  endpoint: 'https://script.google.com/macros/s/AKfycbx4n1R3SHYESr98PdKHMU78E6mDR9WpiXcPD-l1zuhdjOf_AvYVjyTpcVposTUru0HMfQ/exec',      // Google Apps Script веб-қосымшасының URL мекенжайы (/exec)
+  pin: '1234'        // Мұғалім панелінің PIN коды
+};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let config  = Object.assign({}, DEFAULT_CONFIG, store.get('geo10_config', {}));
+let student = store.get('geo10_student', null);
+let progress = store.get('geo10_progress', {});   // {moduleId: {done:true, score:..}}
+const SESSION = Math.random().toString(36).slice(2, 10);
+
+// ---------- 2. Оқулық құрылымы (Каймулдинова, Абилмажинова, 10-сынып) ----------
+const SECTIONS = [
+ {id:'V', title:'Геосаясат', groups:[
+  {t:'Геосаясат негіздері. Геосаясаттың өзектілігі', items:[
+    ['48','Геосаясаттың мақсаты мен міндеттері. Зерттеу пәні, негізгі категориялары'],
+    ['49','Негізгі геосаяси объектілер мен субъектілер. Геосаяси ықпал көрсетудің негізгі құралдары']]},
+  {t:'Дүниежүзінің геосаяси кеңістігі', items:[
+    ['50','Қазіргі заманғы дүниежүзінің геосаяси кеңістігі'],
+    ['51','Азиядағы геосаяси кеңістік'],
+    ['52','Еуропадағы геосаяси кеңістік'],
+    ['53','Америкадағы геосаяси кеңістік'],
+    ['П11','Практикалық жұмыс: Аймақтың геосаяси кеңістігінің картасызбасын жасау']]},
+  {t:'Геосаясаттағы географиялық факторлар', items:[
+    ['54','Геосаясаттағы физикалық-географиялық және экономикалық факторлардың маңызы'],
+    ['55','Геосаясаттағы әлеуметтік және демографиялық факторлардың маңызы'],
+    ['56','Геосаясаттағы саяси, әскери және технологиялық факторлардың маңызы']]},
+  {t:'Мемлекеттік аумақтың морфологиясы', items:[
+    ['57','Мемлекеттік аумақтың морфологиялық ерекшеліктері'],
+    ['58','Мемлекеттерді аумағының морфологиялық ерекшеліктері бойынша жіктеу'],
+    ['П12','Практикалық жұмыс: ҚР мемлекеттік аумағының морфологиялық ерекшеліктеріне кешенді баға беру']]},
+  {t:'Мемлекеттік шекара', items:[
+    ['59','Мемлекеттік шекаралардың функциясы, түрлері, анықтау және белгілеу шаралары, динамикасы'],
+    ['60','Қазақстан Республикасының мемлекеттік шекараларының қалыптасу үдерісі, басты көрсеткіштері мен динамикасы'],
+    ['П13','Практикалық жұмыс: ҚР шекараларын күшейту жөнінде ұсыныстар әзірлеу']]}
+ ]},
+ {id:'VI', title:'Елтану', groups:[
+  {t:'Дүниежүзі аймақтары. Кешенді географиялық аудандастыру', items:[
+    ['61','Дүниежүзін физикалық-географиялық аудандастыру'],
+    ['62','Дүниежүзін тарихи-мәдени аудандастыру'],
+    ['63','Дүниежүзін саяси-географиялық аудандастыру. Геосаяси аудандар'],
+    ['П14','Практикалық жұмыс: Кешенді және тарихи-географиялық аудандастырудың өз үлгісін ұсыну'],
+    ['64','Дүниежүзін тарихи-географиялық аудандастыру']]},
+  {t:'Дүниежүзі елдерін салыстыру әдістері. Салыстырмалы елтану', items:[
+    ['65','Дүниежүзі елдерін салыстыруда қолданылатын көрсеткіштер'],
+    ['66','Жиынтық ішкі өнім көрсеткішін есептеу'],
+    ['П15','Практикалық жұмыс: Экономикалық көрсеткіштер бойынша дүниежүзі елдерінің рейтингін графикалық түрде көрсету'],
+    ['67','Дүниежүзі елдерін салыстыруда қолданылатын демографиялық көрсеткіштер'],
+    ['68','Дүниежүзі елдерін салыстыруда қолданылатын әлеуметтік көрсеткіштер'],
+    ['П16','Практикалық жұмыс: Microsoft Excel бағдарламасын қолданып, географиялық деректер базасын құрастыру'],
+    ['69','Дүниежүзі елдерінде ақпараттық технологиялардың даму көрсеткіштері'],
+    ['70-71','Жиынтық көрсеткіштер бойынша есептелінетін дүниежүзі елдерінің индекстері мен рейтингі'],
+    ['П17','Практикалық жұмыс: Жиынтық көрсеткіштер бойынша елдердің рейтингісін графикалық түрде көрсету'],
+    ['72','Ғаламдық бәсекеге қабілеттілік индексі'],
+    ['П18','Практикалық жұмыс: Елдің рейтингте орналасқан орнына әсер ететін факторларды анықтау']]}
+ ]},
+ {id:'VII', title:'Адамзаттың ғаламдық мәселелері', groups:[
+  {t:'Ғаламдық мәселелерді шешу', items:[
+    ['73','Адамзаттың дамуындағы мәселелер және оларды анықтау критерийлері'],
+    ['74','Бейбітшілікті сақтау мәселелері'],
+    ['75','Энергетика және шикізат мәселелері'],
+    ['76','Дамушы елдердегі ғаламдық мәселелер'],
+    ['77','Дүниежүзілік мұхит мәселелері'],
+    ['78','Геоглобалистика']]}
+ ]}
+];
+const SEC_COLOR = {V:'var(--V)', VI:'var(--VI)', VII:'var(--VII)'};
+function findPar(id){
+  for(const s of SECTIONS) for(const g of s.groups) for(const it of g.items)
+    if(it[0]===id) return {sec:s, group:g, id:it[0], title:it[1]};
+}
+
+// ---------- 3. Толық әзірленген пилот модульдер ----------
+const STEP_NAMES = ['Мәселе','Зерттеп көр','Ұғымдар','AI-көмекші','Мини-зерттеу','Тексеру','Рефлексия'];
+
+const MODULES = {
+ '60': {
+  problem: 'Қазақстан — теңізге шыға алмайтын елдердің ең үлкені, ал құрлықтағы шекарасы әлемдегі ең ұзындардың бірі. Бұл — артықшылық па, әлде сын-қатер ме?',
+  hypothesisPrompt: 'Алдымен өз болжамыңды жаз: ұзын шекара елге не береді, қандай қиындық туғызады?',
+  interactive: 'borders',
+  concepts: [
+   ['Делимитация','Көршілес мемлекеттердің келісімі бойынша шекара сызығын анықтап, картаға түсіру. Қазақстан көршілерімен делимитацияны негізінен 1990–2000 жылдары жүргізді.'],
+   ['Демаркация','Делимитацияланған шекараны жергілікті жерде шекара бағаналары мен белгілерімен нақты белгілеу.'],
+   ['Шекара функциялары','Тосқауылдық (қорғаныс), сүзгілік (кеден, көші-қон бақылауы) және байланыстырушы (сауда, транзит, ынтымақтастық).'],
+   ['Каспий мәртебесі','2018 жылы Ақтауда Каспий жағалауындағы бес мемлекет Каспий теңізінің құқықтық мәртебесі туралы конвенцияға қол қойды.'],
+   ['Транзиттік әлеует','Ұзын шекара мен Еуразияның ортасындағы орналасу Қазақстанды Қытай мен Еуропа арасындағы көлік дәлізіне айналдырады.']
+  ],
+  aiContext: '§60. Қазақстан Республикасының мемлекеттік шекараларының қалыптасуы, ұзындығы, көршілері (Ресей, Өзбекстан, Қытай, Қырғызстан, Түрікменстан), делимитация мен демаркация, Каспий мәртебесі, ұзын шекараның артықшылықтары мен сын-қатерлері.',
+  aiHints: [
+   'Жақсы сұрақ! Алдымен ойлан: шекара тек «қорған» ма, әлде «көпір» де бола ала ма? Бір мысал келтір.',
+   'Картаға қара: Қазақстанның қай көршісімен шекарасы ең ұзын? Бұл экономикаға қалай әсер етеді деп ойлайсың?',
+   'Делимитация мен демаркацияның айырмасы неде? Біреуі «қағазда», екіншісі «жерде» — қайсысы қайсы?',
+   'Теңізге шыға алмау елдің саудасына қандай кедергі жасайды? Оны қалай өтеуге болады?',
+   'Енді өз гипотезаңа қайта орал: зерттеп көрген деректерден кейін пікірің өзгерді ме?'
+  ],
+  research: {
+   task: 'Зерттеп көр бөліміндегі деректер бойынша есепте: Ресеймен шекара Қазақстанның жалпы құрлықтық шекарасының неше пайызын құрайды?',
+   answer: 57.2, tol: 2, unit: '%',
+   open: 'Түрлі дереккөздерде (оқулық, CIA World Factbook, ресми сайттар) шекара ұзындығы әртүрлі берілген. Неге? Кемінде екі себеп ұсын.'
+  },
+  quiz: [
+   {q:'Шекара сызығын көршілес мемлекеттердің келісімімен анықтап, картаға түсіру қалай аталады?', o:['Демаркация','Делимитация','Аннексия','Анклав'], a:1, why:'Делимитация — құжат пен картадағы анықтау, демаркация — жергілікті жерде белгілеу.'},
+   {q:'Қазақстанның ең ұзын құрлықтық шекарасы қай елмен?', o:['Қытай','Өзбекстан','Ресей','Қырғызстан'], a:2, why:'Ресеймен шекара жалпы құрлықтық шекараның жартысынан астамын құрайды.'},
+   {q:'Каспий теңізінің құқықтық мәртебесі туралы конвенцияға қай жылы қол қойылды?', o:['1991','2001','2018','2023'], a:2, why:'Конвенцияға 2018 жылы Ақтау қаласында қол қойылды.'},
+   {q:'Шекараның «байланыстырушы» функциясына қайсысы жатады?', o:['Шекара бекеттері мен тосқауылдар','Транзиттік көлік дәліздері мен шекаралық сауда','Әскери қорғаныс','Визалық шектеулер'], a:1, why:'Байланыстырушы функция — елдер арасындағы сауда, транзит, ынтымақтастық.'}
+  ]
+ },
+ '66': {
+  problem: 'Қытайдың экономикасы Қазақстан экономикасынан шамамен 60 есе үлкен. Сонда орташа қытайлық орташа қазақстандықтан 60 есе бай ма?',
+  hypothesisPrompt: 'Өз болжамыңды жаз: иә ме, жоқ па? Неге?',
+  interactive: 'gdp',
+  concepts: [
+   ['ЖІӨ (жиынтық ішкі өнім)','Бір жыл ішінде ел аумағында өндірілген соңғы тауарлар мен қызметтердің нарықтық құны. Елдің экономикасының жалпы көлемін көрсетеді.'],
+   ['Жан басына шаққандағы ЖІӨ','ЖІӨ ÷ халық саны. Елдер тұрғындарының орташа табыс деңгейін салыстыруға қолайлы.'],
+   ['Сатып алу қабілетінің паритеті (СҚП)','Елдердегі баға деңгейінің айырмашылығын ескеріп есептелген ЖІӨ. Бір долларға әр елде әртүрлі мөлшерде тауар алуға болатынын ескереді.'],
+   ['Соңғы өнім','Тұтынушыға жеткен өнім ғана есептеледі: нан ЖІӨ-ге кіреді, ал нанға жұмсалған ұн қайталап есептелмейді.']
+  ],
+  aiContext: '§66. Жиынтық ішкі өнім (ЖІӨ) көрсеткішін есептеу: ЖІӨ ұғымы, жан басына шаққандағы ЖІӨ, СҚП, елдерді ЖІӨ бойынша салыстыру, Қазақстан мен басқа елдер.',
+  aiHints: [
+   'Ойланып көр: экономиканың үлкендігі мен адамдардың байлығы — бір нәрсе ме? Нені ескеру керек?',
+   'Қытайда қанша адам тұрады, Қазақстанда қанша? Осы айырмашылық есепке қалай әсер етеді?',
+   'Жан басына шаққандағы ЖІӨ-ді есептеу үшін қандай екі сан керек? Формуласын өзің құрастырып көр.',
+   'Неге бір долларға Алматыда және Нью-Йоркте әртүрлі мөлшерде тамақ алуға болады? Бұл СҚП-ға қалай байланысты?',
+   'Енді алғашқы болжамыңа қайта орал. Деректер оны растады ма, әлде теріске шығарды ма?'
+  ],
+  research: {
+   task: 'Зерттеп көр бөліміндегі деректер бойынша Қазақстанның жан басына шаққандағы ЖІӨ-ін есепте (мың АҚШ доллары).',
+   answer: 14.3, tol: 0.6, unit: 'мың $',
+   open: 'Үндістанның жалпы ЖІӨ-і Германиядан сәл аз, бірақ жан басына шаққанда айырма өте үлкен. Бұл елдің дамуы туралы не айтады? Тағы қандай көрсеткіштерді қарау керек?'
+  },
+  quiz: [
+   {q:'Жан басына шаққандағы ЖІӨ қалай есептеледі?', o:['ЖІӨ × халық саны','ЖІӨ ÷ халық саны','ЖІӨ ÷ аумақ','ЖІӨ − импорт'], a:1, why:'Жалпы ЖІӨ халық санына бөлінеді.'},
+   {q:'Тұрғындардың орташа тұрмыс деңгейін салыстыруға қай көрсеткіш қолайлырақ?', o:['Жалпы ЖІӨ','Аумақ ауданы','Жан басына шаққандағы ЖІӨ','Халық саны'], a:2, why:'Жалпы ЖІӨ экономика көлемін, ал жан басына шаққандағы ЖІӨ орташа табысты көрсетеді.'},
+   {q:'СҚП (сатып алу қабілетінің паритеті) нені ескереді?', o:['Елдердегі баға деңгейінің айырмашылығын','Елдің аумағын','Халықтың жас құрылымын','Экспорт көлемін'], a:0, why:'СҚП бойынша ЖІӨ елдердегі бағаның әртүрлілігін теңестіреді.'},
+   {q:'ЖІӨ-ге қайсысы ҚАЙТАЛАП есептелмейді?', o:['Дүкенде сатылған нан','Наубайхана сатып алған ұн (аралық өнім)','Шаштараз қызметі','Жаңа салынған үй'], a:1, why:'Аралық өнім соңғы өнімнің құнына кіріп кеткендіктен, бөлек есептелмейді.'}
+  ]
+ },
+ '75': {
+  problem: 'Қазақстан көмірге бай, электр энергиясының басым бөлігі көмірден өндіріледі. Онда неге жел мен күн станцияларын салу керек?',
+  hypothesisPrompt: 'Өз болжамыңды жаз: көмірден бас тарту керек пе? Иә/жоқ — неге?',
+  interactive: 'energy',
+  concepts: [
+   ['Жаңартылмайтын ресурстар','Көмір, мұнай, газ, уран — қоры шектеулі, табиғатта қайта қалпына келмейді (немесе миллиондаған жылда келеді).'],
+   ['Жаңартылатын энергия көздері','Күн, жел, су, геотермалдық энергия — табиғатта үздіксіз қалпына келеді.'],
+   ['Ресурспен қамтамасыз етілу','Барланған қордың жылдық өндіріске қатынасы: ресурс қанша жылға жететінін көрсетеді.'],
+   ['Энергетикалық ауысу','Қазбалы отыннан төмен көміртекті энергия көздеріне біртіндеп көшу. Қазақстан 2060 жылға қарай көміртекті бейтараптыққа жетуді мақсат етті.'],
+   ['Энергетикалық қауіпсіздік','Елдің энергияны тұрақты, қолжетімді бағамен және жеткілікті көлемде алу мүмкіндігі.']
+  ],
+  aiContext: '§75. Энергетика және шикізат мәселелері: жаңартылатын және жаңартылмайтын ресурстар, ресурспен қамтамасыз етілу, энергетикалық ауысу, Қазақстанның энергетикасы (көмір үлесі, ЖЭК дамуы, 2060 көміртекті бейтараптық), экологиялық салдарлар.',
+  aiHints: [
+   'Ойланып көр: көмір станциясы мен жел станциясының әрқайсысының артықшылығы мен кемшілігі қандай?',
+   'Жел тұрмаған күні не болады? Энергия жүйесі тұрақты болуы үшін не қажет?',
+   'Ресурспен қамтамасыз етілуді қалай есептейміз? Қор мен жылдық өндірісті салыстырып көр.',
+   'Тек экологияны ойласақ қандай шешім шығады, тек бағаны ойласақ ше? Ортақ шешім бар ма?',
+   'Модельде таңдаған энергия құрылымыңды бір сөйлеммен негізде: неге дәл осы?'
+  ],
+  research: {
+   custom: 'energy',
+   task: 'Зерттеп көр бөліміндегі модельде мақсатқа жет: Экология көрсеткіші кемінде 60, ал тұрақтылық кемінде 70 болатын энергия құрылымын тап. Модельге қайта оралып, баптап, «Тексеру» бас.',
+   open: 'Сен тапқан шешімнің әлсіз жағы қандай? Нақты Қазақстан жағдайында оны жүзеге асыруға не кедергі болуы мүмкін?'
+  },
+  quiz: [
+   {q:'Қайсысы жаңартылатын энергия көзі?', o:['Көмір','Табиғи газ','Жел','Уран'], a:2, why:'Жел энергиясы табиғатта үздіксіз қалпына келеді.'},
+   {q:'Қазақстан көміртекті бейтараптыққа қай жылға қарай жетуді мақсат етті?', o:['2030','2050','2060','2100'], a:2, why:'Мақсат — 2060 жылға қарай көміртекті бейтараптық.'},
+   {q:'Жел мен күн энергиясының басты кемшілігі қандай?', o:['Атмосфераны ластайды','Өндірісі ауа райына тәуелді, тұрақсыз','Қоры тез таусылады','Радиоактивті қалдық шығарады'], a:1, why:'Олар ауа райына тәуелді, сондықтан энергияны сақтау жүйелері мен резерв қажет.'},
+   {q:'Ресурспен қамтамасыз етілу нені көрсетеді?', o:['Ресурстың бағасын','Ресурс қанша жылға жететінін','Ресурстың сапасын','Экспорт көлемін'], a:1, why:'Ол барланған қордың жылдық өндіріске қатынасы.'}
+  ]
+ }
+};
+
+// ---------- 4. Бөлімдер бойынша диагностикалық тест (pre / post) ----------
+const TESTS = {
+ V: [
+  {q:'Делимитация дегеніміз —', o:['шекараны жерде бағаналармен белгілеу','шекара сызығын келісім бойынша анықтап, картаға түсіру','шекараны жабу','кедендік бақылау'], a:1},
+  {q:'Геосаясаттың негізгі субъектісі —', o:['мемлекет','тау жотасы','климат','өзен алабы'], a:0},
+  {q:'Қазақстанның ең ұзын құрлықтық шекарасы қай елмен?', o:['Қытай','Ресей','Өзбекстан','Түрікменстан'], a:1},
+  {q:'Мемлекеттік аумақтың морфологиясы нені сипаттайды?', o:['Аумақтың пішіні мен ықшамдылығын','Халық тығыздығын','ЖІӨ-ді','Мемлекеттік тілді'], a:0},
+  {q:'Теңізге шыға алмайтын елдердің ішіндегі ең үлкені —', o:['Моңғолия','Чад','Қазақстан','Боливия'], a:2}
+ ],
+ VI: [
+  {q:'ЖІӨ дегеніміз —', o:['елдің экспорт көлемі','бір жылда ел аумағында өндірілген соңғы тауарлар мен қызметтер құны','мемлекеттік бюджет','халықтың жинағы'], a:1},
+  {q:'Тұрмыс деңгейін салыстыруға қолайлырақ көрсеткіш —', o:['жалпы ЖІӨ','жан басына шаққандағы ЖІӨ','аумақ','халық саны'], a:1},
+  {q:'Адами даму индексінің құрамына кіреді —', o:['өмір сүру ұзақтығы, білім, табыс','аумақ, халық, армия','экспорт, импорт, бюджет','жер қойнауы байлығы'], a:0},
+  {q:'СҚП не үшін қолданылады?', o:['баға деңгейінің айырмашылығын ескеру үшін','аумақты салыстыру үшін','халықты санау үшін','валюта бағамын бекіту үшін'], a:0},
+  {q:'Тарихи-мәдени аудандастырудың негізі —', o:['климат белдеулері','өркениет, дін, тіл ортақтығы','тектоникалық құрылым','ЖІӨ деңгейі'], a:1}
+ ],
+ VII: [
+  {q:'Ғаламдық мәселенің басты белгісі —', o:['бір елге ғана қатысты','бүкіл адамзатқа қатысты, бір ел шеше алмайды','тек экономикалық сипатта','тек дамушы елдерде кездеседі'], a:1},
+  {q:'Жаңартылатын энергия көзі —', o:['жел','көмір','мұнай','уран'], a:0},
+  {q:'Қазақстан көміртекті бейтараптыққа қай жылға қарай жетуді мақсат етті?', o:['2030','2045','2060','2100'], a:2},
+  {q:'Дүниежүзілік мұхит мәселесіне жатады —', o:['пластикпен ластану','шөлейттену','топырақ эрозиясы','урбандалу'], a:0},
+  {q:'Геоглобалистика зерттейді —', o:['жер қыртысының құрылысын','ғаламдық процестер мен мәселелердің географиясын','тек климатты','тек халықты'], a:1}
+ ]
+};
+
+// ---------- 5. Қызығушылық сауалнамасы ----------
+const SURVEY = [
+ 'Маған география сабағы қызық.',
+ 'Мен деректермен (кесте, график, карта) өз бетімше жұмыс істей аламын.',
+ 'Мен зерттеу жүргізуді (болжам → тексеру → қорытынды) білемін.',
+ 'Мен әлемдегі геосаяси және ғаламдық мәселелерді түсінгім келеді.'
+];
+
+// ---------- 6. ӘРЕКЕТТЕРДІ ЖАЗУ (логтау) ----------
+let state = {view:'home', module:null, step:0, stepStart:Date.now()};
+let allLogs = store.get('geo10_logs', []);
+let queue   = store.get('geo10_queue', []);
+
+function log(type, data = {}){
+  const ev = {
+    ts: new Date().toISOString(),
+    student: student ? student.code : '',
+    cls: student ? student.cls : '',
+    module: state.module || '',
+    step: state.view === 'module' ? STEP_NAMES[state.step] : state.view,
+    type, data: JSON.stringify(data), session: SESSION
+  };
+  allLogs.push(ev); queue.push(ev);
+  if(allLogs.length > 5000) allLogs = allLogs.slice(-5000);
+  store.set('geo10_logs', allLogs); store.set('geo10_queue', queue);
+}
+async function flush(){
+  if(!config.endpoint || !queue.length) return;
+  const batch = queue.splice(0, queue.length);
+  store.set('geo10_queue', queue);
+  try{
+    await fetch(config.endpoint, {method:'POST', mode:'no-cors', body: JSON.stringify({action:'log', events: batch})});
+  }catch(e){ queue = batch.concat(queue); store.set('geo10_queue', queue); }
+}
+setInterval(flush, 8000);
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden'){
+    leaveStep();
+    if(config.endpoint && queue.length && navigator.sendBeacon){
+      navigator.sendBeacon(config.endpoint, JSON.stringify({action:'log', events: queue}));
+      queue = []; store.set('geo10_queue', queue);
+    }
+  }
+});
+function leaveStep(){
+  if(state.view === 'module' && state.module){
+    const sec = Math.round((Date.now() - state.stepStart) / 1000);
+    if(sec > 1) log('step_time', {seconds: sec});
+  }
+  state.stepStart = Date.now();
+}
+
+// ---------- 7. Көмекші функциялар ----------
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setAccent(secId){ document.documentElement.style.setProperty('--accent', SEC_COLOR[secId] || 'var(--V)'); }
+function renderWho(){
+  const w = document.getElementById('who');
+  w.innerHTML = student
+    ? `${esc(student.code)} · ${esc(student.cls)} <button class="btn small" onclick="go('teacher')">Мұғалім</button> <button class="btn small" onclick="logout()">Шығу</button>`
+    : `<button class="btn small" onclick="go('teacher')">Мұғалім</button>`;
+}
+function go(view, arg){
+  leaveStep();
+  if(!student && view !== 'teacher') view = 'login';
+  state.view = view;
+  if(view !== 'module') state.module = null;
+  renderWho();
+  window.scrollTo(0, 0);
+  ({login:viewLogin, home:viewHome, module:() => viewModule(arg), test:() => viewTest(arg), survey:() => viewSurvey(arg), teacher:viewTeacher})[view]();
+  if(view !== 'module') log('open_view', {view, arg: arg || ''});
+}
+function logout(){ log('logout'); flush(); student = null; store.set('geo10_student', null); go('login'); }
+
+// ---------- 8. Кіру беті ----------
+function viewLogin(){
+  setAccent('V');
+  $app.innerHTML = `
+  <div class="card" style="max-width:520px;margin:40px auto">
+    <h1>Қош келдің!</h1>
+    <p class="muted">10-сынып география: Геосаясат · Елтану · Ғаламдық мәселелер. Бұл платформада сен оқушы ғана емес, зерттеушісің.</p>
+    <h3>Оқушы коды</h3>
+    <input type="text" id="code" placeholder="Мысалы: 10А-07">
+    <p class="small muted">Аты-жөніңді жазба — мұғалім берген кодты ғана енгіз.</p>
+    <h3>Сынып</h3>
+    <input type="text" id="cls" placeholder="Мысалы: 10А">
+    <div class="nav"><span></span><button class="btn primary" onclick="doLogin()">Кіру</button></div>
+  </div>`;
+}
+function doLogin(){
+  const code = document.getElementById('code').value.trim().toUpperCase();
+  const cls  = document.getElementById('cls').value.trim().toUpperCase();
+  if(!code || !cls){ alertBox('Код пен сыныпты толтыр.'); return; }
+  student = {code, cls}; store.set('geo10_student', student);
+  const firstTime = !store.get('geo10_survey_pre_' + code, false);
+  log('login', {firstTime});
+  go(firstTime ? 'survey' : 'home', 'pre');
+}
+function alertBox(t){
+  let n = document.getElementById('alertbox');
+  if(!n){ n = document.createElement('div'); n.id = 'alertbox'; n.className = 'note'; $app.prepend(n); }
+  n.textContent = t;
+}
+
+// ---------- 9. Басты бет ----------
+function viewHome(){
+  setAccent('V');
+  const pilots = Object.keys(MODULES);
+  let html = `<h1>Зерттеу картасы</h1>
+  <p class="muted">Әр параграф — 7 қадамнан тұратын зерттеу: мәселе → зерттеп көр → ұғымдар → AI-көмекші → мини-зерттеу → тексеру → рефлексия.</p>
+  <div class="grid3">`;
+  for(const s of SECTIONS){
+    const pre  = store.get(`geo10_test_${student.code}_${s.id}_pre`, null);
+    const post = store.get(`geo10_test_${student.code}_${s.id}_post`, null);
+    html += `<div class="card sec" style="--c:${SEC_COLOR[s.id]}">
+      <span class="tag">${s.id} бөлім</span><h2>${s.title}</h2>
+      <div class="row">
+        <button class="btn small" onclick="go('test','${s.id}|pre')">${pre ? 'Бастапқы тест: ' + pre.score + '/5' : 'Бастапқы тест'}</button>
+        <button class="btn small" onclick="go('test','${s.id}|post')" ${pre ? '' : 'disabled title="Алдымен бастапқы тест"'}>${post ? 'Қорытынды тест: ' + post.score + '/5' : 'Қорытынды тест'}</button>
+      </div>`;
+    for(const g of s.groups){
+      html += `<div class="group">${g.t}</div>`;
+      for(const it of g.items){
+        const done = progress[it[0]] && progress[it[0]].done;
+        const badge = done ? '<span class="badge done">✓ өтілді</span>'
+                    : pilots.includes(it[0]) ? '<span class="badge pilot">дайын</span>'
+                    : '<span class="badge">әзірленуде</span>';
+        html += `<div class="par" onclick="go('module','${it[0]}')"><span class="num">${it[0].startsWith('П') ? 'Пр.' + it[0].slice(1) : '§' + it[0]}</span><span class="t">${it[1]}</span>${badge}</div>`;
+      }
+    }
+    html += `</div>`;
+  }
+  html += `</div>
+  <div class="card"><b>Курс соңында</b> <span class="muted">— қорытынды қызығушылық сауалнамасын толтыр.</span>
+  <button class="btn" style="margin-left:8px" onclick="go('survey','post')">Қорытынды сауалнама</button></div>`;
+  $app.innerHTML = html;
+}
+
+// ---------- 10. Модуль беті ----------
+let mod = null, par = null, modData = {};
+function viewModule(id){
+  if(id){ state.module = id; state.step = 0; modData = store.get(`geo10_mod_${student.code}_${id}`, {}); }
+  par = findPar(state.module); mod = MODULES[state.module];
+  setAccent(par.sec.id);
+  const label = par.id.startsWith('П') ? 'Практикалық жұмыс ' + par.id.slice(1) : '§' + par.id;
+  let head = `<p class="small muted"><a href="#" onclick="go('home');return false">← Зерттеу картасы</a> · ${par.sec.id} бөлім. ${par.sec.title} · ${par.group.t}</p>
+    <h1>${label}. ${esc(par.title.replace(/^Практикалық жұмыс: /,''))}</h1>`;
+  if(!mod){
+    $app.innerHTML = head + `<div class="card"><h2>Модуль әзірленуде</h2>
+      <p>Бұл параграф пилот модульдер (§60, §66, §75) сынақтан өткен соң дәл сол 7 қадамдық құрылыммен толтырылады:</p>
+      <div class="steps">${STEP_NAMES.map(n => `<div>${n}</div>`).join('')}</div>
+      <p class="muted small">Ұсыныс: оқулықтағы мәтін мен сұрақтарды негізге алып, мұғалім әр қадамның мазмұнын MODULES объектісіне қосады.</p></div>`;
+    log('open_module', {status:'not_ready'});
+    return;
+  }
+  if(id) log('open_module', {status:'pilot'});
+  const steps = STEP_NAMES.map((n, i) => `<div class="${i === state.step ? 'on' : i < state.step ? 'past' : ''}">${i + 1}. ${n}</div>`).join('');
+  $app.innerHTML = head + `<div class="steps">${steps}</div><div class="card" id="stepBody"></div>`;
+  [stepProblem, stepInteractive, stepConcepts, stepAI, stepResearch, stepQuiz, stepReflect][state.step](document.getElementById('stepBody'));
+  log('step_enter');
+  state.stepStart = Date.now();
+}
+function saveMod(){ store.set(`geo10_mod_${student.code}_${state.module}`, modData); }
+function navHTML(canNext = true, nextLabel = 'Келесі қадам →'){
+  return `<div class="nav">
+    <button class="btn" onclick="stepGo(-1)" ${state.step === 0 ? 'disabled' : ''}>← Артқа</button>
+    <button class="btn primary" id="nextBtn" onclick="stepGo(1)" ${canNext ? '' : 'disabled'}>${nextLabel}</button></div>`;
+}
+function stepGo(d){
+  leaveStep();
+  if(state.step + d > 6){ finishModule(); return; }
+  state.step = Math.max(0, state.step + d);
+  viewModule();
+  window.scrollTo(0, 0);
+}
+function enableNext(){ const b = document.getElementById('nextBtn'); if(b) b.disabled = false; }
+
+// 1-қадам: Мәселе
+function stepProblem(el){
+  el.innerHTML = `<h2>Мәселе</h2><div class="problem">${esc(mod.problem)}</div>
+   <p>${esc(mod.hypothesisPrompt)}</p>
+   <textarea id="hyp" placeholder="Менің болжамым...">${esc(modData.hypothesis || '')}</textarea>
+   <p class="small muted">Болжамның дұрыс-бұрыстығы маңызды емес — модуль соңында оған қайта ораласың.</p>
+   ${navHTML(!!modData.hypothesis)}`;
+  const t = document.getElementById('hyp');
+  t.addEventListener('input', () => { if(t.value.trim().length >= 10) enableNext(); });
+  t.addEventListener('change', () => { modData.hypothesis = t.value.trim(); saveMod(); log('hypothesis', {text: modData.hypothesis}); });
+}
+
+// 2-қадам: Интерактив
+function stepInteractive(el){
+  el.innerHTML = `<h2>Зерттеп көр</h2><div id="inter"></div>${navHTML(!!modData.interDone)}`;
+  INTERACTIVES[mod.interactive](document.getElementById('inter'));
+}
+const INTERACTIVES = {
+ borders(el){
+  const data = [['Ресей',7644],['Өзбекстан',2330],['Қытай',1765],['Қырғызстан',1212],['Түрікменстан',413]];
+  const guesses = modData.guesses || data.map(() => 2000);
+  el.innerHTML = `<p>Қазақстанның әр көршісімен құрлықтағы шекарасының ұзындығын болжа (км). Сырғытпаны жылжыт, сосын «Тексеру» бас.</p>
+   ${data.map((d, i) => `<div class="barrow"><span>${d[0]}</span><input type="range" min="0" max="8000" step="50" value="${guesses[i]}" oninput="this.parentNode.querySelector('b').textContent=this.value+' км'"><b>${guesses[i]} км</b></div>`).join('')}
+   <button class="btn primary" id="chk">Тексеру</button><div id="res"></div>`;
+  el.querySelector('#chk').onclick = () => {
+   const g = [...el.querySelectorAll('input[type=range]')].map(r => +r.value);
+   const total = data.reduce((s, d) => s + d[1], 0);
+   const errs = data.map((d, i) => Math.abs(g[i] - d[1]) / d[1] * 100);
+   const avg = Math.round(errs.reduce((a, b) => a + b, 0) / errs.length);
+   el.querySelector('#res').innerHTML = `<h3>Нәтиже</h3>
+    ${data.map((d, i) => `<div class="barrow"><span>${d[0]}</span><div>
+       <div class="track"><div class="bar g" style="width:${g[i] / 80}%"></div></div>
+       <div class="track" style="margin-top:3px"><div class="bar" style="width:${d[1] / 80}%"></div></div></div>
+       <span>${d[1]} км</span></div>`).join('')}
+    <p class="small muted">Сұр — сенің болжамың, түсті — деректер. Орташа қателігің: <b>${avg}%</b>. Құрлықтағы шекараның жалпы ұзындығы ≈ <b>${total.toLocaleString('ru')} км</b>; бұған қоса Каспий жағалауы бар.</p>
+    <div class="note">Дереккөз: CIA World Factbook. Оқулықта және ресми дереккөздерде сандар сәл өзгеше болуы мүмкін — оларды салыстыру — мини-зерттеудің бір бөлігі.</div>`;
+   modData.guesses = g; modData.interDone = true; saveMod(); enableNext();
+   log('interactive', {kind:'borders', guesses:g, avgErrorPct:avg});
+  };
+ },
+ gdp(el){
+  // Шамамен, 2024 ж. (млрд $, ағымдағы бағамен; халық — млн адам). Сабақ алдында ХВҚ/Дүниежүзілік банктен жаңартыңыз.
+  const C = [['АҚШ',29200,340],['Қытай',18700,1410],['Германия',4700,84],['Үндістан',3900,1450],['Ресей',2200,144],['Қазақстан',290,20.3],['Қырғызстан',17,7.2]];
+  let mode = 'total'; let seen = new Set();
+  const draw = () => {
+   const vals = C.map(c => mode === 'total' ? c[1] : c[1] / c[2]);
+   const max = Math.max(...vals);
+   el.querySelector('#bars').innerHTML = C.map((c, i) => `<div class="barrow"><span>${c[0]}</span>
+     <div class="track"><div class="bar" style="width:${vals[i] / max * 100}%"></div></div>
+     <span>${mode === 'total' ? (c[1] >= 1000 ? (c[1] / 1000).toFixed(1) + ' трлн $' : c[1] + ' млрд $') : '?'}</span></div>`).join('');
+  };
+  el.innerHTML = `<p>Елдердің экономикасын екі түрлі көрсеткішпен салыстыр. Ауыстырып көр — суреттің қалай өзгергеніне назар аудар.</p>
+   <div class="row"><button class="btn primary" id="mTotal">Жалпы ЖІӨ</button><button class="btn" id="mPer">Жан басына шаққандағы ЖІӨ</button></div>
+   <div id="bars" style="margin-top:12px"></div>
+   <table style="margin-top:12px"><tr><th>Ел</th><th>ЖІӨ, млрд $</th><th>Халық, млн</th></tr>
+   ${C.map(c => `<tr><td>${c[0]}</td><td>${c[1].toLocaleString('ru')}</td><td>${c[2]}</td></tr>`).join('')}</table>
+   <div class="note">Деректер шамамен, 2024 ж. (ХВҚ, Дүниежүзілік банк). Жан басына шаққандағы мәндердің орнына «?» тұр — оны мини-зерттеуде өзің есептейсің.</div>`;
+  const setMode = m => {
+   mode = m; seen.add(m);
+   el.querySelector('#mTotal').className = 'btn' + (m === 'total' ? ' primary' : '');
+   el.querySelector('#mPer').className = 'btn' + (m === 'per' ? ' primary' : '');
+   draw(); log('interactive', {kind:'gdp', mode:m});
+   if(seen.size === 2){ modData.interDone = true; saveMod(); enableNext(); }
+  };
+  el.querySelector('#mTotal').onclick = () => setMode('total');
+  el.querySelector('#mPer').onclick = () => setMode('per');
+  seen.add('total'); draw();
+ },
+ energy(el){
+  const S = [['Көмір',1.0,0.50,0.90],['Газ',0.5,0.60,0.85],['ГЭС',0.02,0.40,0.70],['Жел және күн',0.03,0.55,0.35],['АЭС',0.02,0.90,0.95]];
+  const mix = modData.mix || [70, 20, 8, 2, 0];
+  el.innerHTML = `<p>Сен — елдің энергетика министрісің. Электр энергиясын қай көздерден өндіретініңді таңда. Үлестер автоматты түрде 100%-ға келтіріледі.</p>
+   ${S.map((s, i) => `<div class="barrow"><span>${s[0]}</span><input type="range" min="0" max="100" value="${mix[i]}" data-i="${i}"><b id="p${i}"></b></div>`).join('')}
+   <div id="meters" style="margin-top:12px"></div>
+   <button class="btn primary" id="chk">Тексеру</button> <span id="msg" class="small"></span>
+   <div class="note">Бұл — оқу үшін жасалған <b>шартты модель</b>: коэффициенттер жеңілдетілген, нақты есеп емес. Көмір және ГЭС үлесі көп елдің мысалы ретінде бастапқы мәндер берілген.</div>`;
+  const ranges = [...el.querySelectorAll('input[type=range]')];
+  const calc = () => {
+   const raw = ranges.map(r => +r.value); const sum = raw.reduce((a, b) => a + b, 0) || 1;
+   const sh = raw.map(v => v / sum);
+   sh.forEach((v, i) => el.querySelector('#p' + i).textContent = Math.round(v * 100) + '%');
+   const co2 = sh.reduce((s, v, i) => s + v * S[i][1], 0);
+   const cost = sh.reduce((s, v, i) => s + v * S[i][2], 0);
+   const stab = sh.reduce((s, v, i) => s + v * S[i][3], 0);
+   const m = {eco: Math.round(100 - co2 * 100), cheap: Math.round(Math.max(0, Math.min(100, 100 - (cost - 0.4) / 0.5 * 100))), stab: Math.round(stab * 100)};
+   el.querySelector('#meters').innerHTML = [['Экология (аз CO₂)', m.eco],['Арзандық', m.cheap],['Тұрақтылық', m.stab]].map(x =>
+     `<div class="meter"><div class="lbl"><span>${x[0]}</span><b>${x[1]}</b></div><div class="track"><div class="bar" style="width:${x[1]}%"></div></div></div>`).join('');
+   return {raw, shares: sh.map(v => Math.round(v * 100)), ...m};
+  };
+  ranges.forEach(r => r.addEventListener('input', calc));
+  calc();
+  el.querySelector('#chk').onclick = () => {
+   const r = calc(); modData.mix = r.raw; modData.energy = r;
+   const ok = r.eco >= 60 && r.stab >= 70;
+   modData.energyOk = ok || modData.energyOk; modData.interDone = true; saveMod(); enableNext();
+   el.querySelector('#msg').innerHTML = ok ? '<span class="fb ok">Мақсатқа жеттің: экология ≥ 60, тұрақтылық ≥ 70.</span>' : 'Нәтиже сақталды. Мини-зерттеуде мақсат: экология ≥ 60 және тұрақтылық ≥ 70.';
+   log('interactive', {kind:'energy', shares:r.shares, eco:r.eco, cheap:r.cheap, stab:r.stab, goalMet:ok});
+  };
+ }
+};
+
+// 3-қадам: Ұғымдар
+function stepConcepts(el){
+  const opened = new Set(modData.opened || []);
+  el.innerHTML = `<h2>Негізгі ұғымдар</h2><p class="muted">Әр карточканы ашып оқы. Барлығын ашқанда келесі қадам ашылады.</p>
+   <div class="concepts">${mod.concepts.map((c, i) => `<div class="concept ${opened.has(i) ? 'open' : ''}" data-i="${i}"><b>${esc(c[0])}</b><div class="d">${esc(c[1])}</div></div>`).join('')}</div>
+   ${navHTML(opened.size === mod.concepts.length)}`;
+  el.querySelectorAll('.concept').forEach(c => c.onclick = () => {
+   const i = +c.dataset.i; c.classList.toggle('open');
+   if(!opened.has(i)){ opened.add(i); log('concept_open', {concept: mod.concepts[i][0]}); }
+   modData.opened = [...opened]; saveMod();
+   if(opened.size === mod.concepts.length) enableNext();
+  });
+}
+
+// 4-қадам: AI-көмекші
+function stepAI(el){
+  const hist = modData.chat || [{r:'ai', t:'Сәлем! Мен сенің AI-көмекшіңмін. Дайын жауап бермеймін — бірге ойланамыз. Осы тақырып бойынша не түсініксіз немесе не қызықтырады? Кемінде бір сұрақ қой.'}];
+  el.innerHTML = `<h2>AI-көмекші</h2>
+   <div class="chat" id="chat"></div>
+   <div class="row" style="margin-top:8px"><input type="text" id="q" placeholder="Сұрағыңды жаз..." style="flex:1"><button class="btn primary" id="send">Жіберу</button></div>
+   ${config.endpoint ? '' : '<p class="small muted">Сервер қосылмаған: көмекші жетелеуші сұрақтар режимінде жұмыс істейді.</p>'}
+   ${navHTML(hist.some(m => m.r === 'me'))}`;
+  const chat = el.querySelector('#chat');
+  const draw = () => { chat.innerHTML = hist.map(m => `<div class="msg ${m.r}">${esc(m.t)}</div>`).join(''); chat.scrollTop = chat.scrollHeight; };
+  draw();
+  const send = async () => {
+   const inp = el.querySelector('#q'); const q = inp.value.trim(); if(!q) return;
+   inp.value = ''; hist.push({r:'me', t:q}); draw(); enableNext();
+   log('ai_question', {text:q});
+   let reply = null;
+   if(config.endpoint){
+    hist.push({r:'ai', t:'…'}); draw();
+    try{
+     const res = await fetch(config.endpoint, {method:'POST', body: JSON.stringify({action:'ai', student: student.code, module: state.module, context: mod.aiContext,
+       history: hist.filter(m => m.t !== '…').slice(-8).map(m => ({role: m.r === 'me' ? 'user' : 'model', text: m.t}))})});
+     const j = await res.json(); reply = j.reply;
+    }catch(e){ reply = null; }
+    hist.pop();
+   }
+   if(!reply){
+    const n = hist.filter(m => m.r === 'me').length - 1;
+    reply = mod.aiHints[Math.min(n, mod.aiHints.length - 1)];
+   }
+   hist.push({r:'ai', t:reply}); modData.chat = hist; saveMod(); draw();
+   log('ai_reply', {text: reply.slice(0, 500)});
+  };
+  el.querySelector('#send').onclick = send;
+  el.querySelector('#q').addEventListener('keydown', e => { if(e.key === 'Enter') send(); });
+}
+
+// 5-қадам: Мини-зерттеу
+function stepResearch(el){
+  const R = mod.research;
+  let calcPart;
+  if(R.custom === 'energy'){
+   const e = modData.energy;
+   calcPart = `<p>${esc(R.task)}</p>
+     <p>${e ? `Соңғы тексерген нәтижең: экология <b>${e.eco}</b>, арзандық <b>${e.cheap}</b>, тұрақтылық <b>${e.stab}</b>.` : 'Сен әлі модельде «Тексеру» баспадың.'}
+     ${modData.energyOk ? '<span class="fb ok"> ✓ Мақсатқа жеттің.</span>' : ' <span class="fb no">Мақсатқа әлі жетпедің.</span>'}</p>
+     <button class="btn" onclick="state.step=1;viewModule()">← Модельге оралу</button>`;
+  } else {
+   calcPart = `<p>${esc(R.task)}</p>
+     <div class="row"><input type="number" step="0.1" id="ans" style="max-width:180px" value="${modData.calc ?? ''}"> <span>${R.unit}</span>
+     <button class="btn primary" id="chkA">Тексеру</button></div><div id="fbA" class="fb"></div>`;
+  }
+  el.innerHTML = `<h2>Мини-зерттеу</h2>
+   <h3>1. Есептеу</h3>${calcPart}
+   <h3>2. Талдау</h3><p>${esc(R.open)}</p>
+   <textarea id="open" placeholder="Менің пікірім...">${esc(modData.open || '')}</textarea>
+   ${navHTML(isResearchDone())}`;
+  if(!R.custom){
+   el.querySelector('#chkA').onclick = () => {
+    const v = parseFloat(el.querySelector('#ans').value.replace(',', '.'));
+    const ok = Math.abs(v - R.answer) <= R.tol;
+    modData.calc = v; modData.calcAttempts = (modData.calcAttempts || 0) + 1;
+    if(ok) modData.calcOk = true; saveMod();
+    el.querySelector('#fbA').className = 'fb ' + (ok ? 'ok' : 'no');
+    el.querySelector('#fbA').textContent = ok ? `Дұрыс! ≈ ${R.answer} ${R.unit}` : 'Әлі дұрыс емес. Деректерді қайта қарап, формуланы тексер.';
+    log('research_calc', {value:v, correct:ok, attempt:modData.calcAttempts});
+    if(isResearchDone()) enableNext();
+   };
+  }
+  const t = el.querySelector('#open');
+  t.addEventListener('input', () => { modData.open = t.value.trim(); saveMod(); if(isResearchDone()) enableNext(); });
+  t.addEventListener('change', () => log('research_text', {text: t.value.trim()}));
+}
+function isResearchDone(){
+  const calcOk = mod.research.custom === 'energy' ? !!modData.energyOk : !!modData.calcOk;
+  return calcOk && (modData.open || '').length >= 20;
+}
+
+// 6-қадам: Квиз
+function stepQuiz(el){
+  const answers = modData.quiz || {};
+  el.innerHTML = `<h2>Өзіңді тексер</h2>
+   ${mod.quiz.map((q, qi) => `<div style="margin-bottom:16px"><b>${qi + 1}. ${esc(q.q)}</b>
+     ${q.o.map((o, oi) => `<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}
+     <div class="fb" id="fb${qi}"></div></div>`).join('')}
+   <div id="score"></div>${navHTML(Object.keys(answers).length === mod.quiz.length)}`;
+  const mark = qi => {
+   const q = mod.quiz[qi], a = answers[qi]; if(a === undefined) return;
+   el.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b => {
+    const oi = +b.dataset.o; b.disabled = true;
+    if(oi === q.a) b.classList.add('right'); else if(oi === a) b.classList.add('wrong');
+   });
+   const f = el.querySelector('#fb' + qi);
+   f.className = 'fb ' + (a === q.a ? 'ok' : 'no');
+   f.textContent = (a === q.a ? 'Дұрыс. ' : 'Қате. ') + q.why;
+  };
+  const showScore = () => {
+   if(Object.keys(answers).length < mod.quiz.length) return;
+   const sc = mod.quiz.filter((q, i) => answers[i] === q.a).length;
+   el.querySelector('#score').innerHTML = `<p><b>Нәтиже: ${sc} / ${mod.quiz.length}</b></p>`;
+   return sc;
+  };
+  mod.quiz.forEach((q, i) => mark(i)); showScore();
+  el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+   const qi = +b.dataset.q, oi = +b.dataset.o;
+   if(answers[qi] !== undefined) return;
+   answers[qi] = oi; modData.quiz = answers; saveMod(); mark(qi);
+   log('quiz_answer', {q: qi + 1, question: mod.quiz[qi].q, chosen: mod.quiz[qi].o[oi], correct: oi === mod.quiz[qi].a});
+   const sc = showScore();
+   if(sc !== undefined){ modData.quizScore = sc; saveMod(); log('quiz_done', {score: sc, of: mod.quiz.length}); enableNext(); }
+  });
+}
+
+// 7-қадам: Рефлексия
+function stepReflect(el){
+  const L = modData.likert || {};
+  const items = [['interest','Бұл тақырып маған қызық болды'],['understand','Мен тақырыпты түсіндім'],['research','Осы тақырыпты өзім әрі қарай зерттегім келеді']];
+  el.innerHTML = `<h2>Рефлексия</h2>
+   <div class="note"><b>Сенің алғашқы болжамың:</b> ${esc(modData.hypothesis || '—')}</div>
+   <h3>Болжамың расталды ма? Не өзгерді?</h3>
+   <textarea id="hypBack">${esc(modData.hypBack || '')}</textarea>
+   ${items.map(it => `<h3>${it[1]}</h3><div class="likert" data-k="${it[0]}">${[1,2,3,4,5].map(n => `<button class="${L[it[0]] === n ? 'sel' : ''}" data-n="${n}">${n}</button>`).join('')}</div>`).join('')}
+   <p class="small muted">1 — мүлде келіспеймін, 5 — толық келісемін</p>
+   <h3>Не түсініксіз қалды? (міндетті емес)</h3>
+   <textarea id="unclear">${esc(modData.unclear || '')}</textarea>
+   ${navHTML(false, 'Модульді аяқтау ✓')}`;
+  const check = () => {
+   const ok = Object.keys(L).length === 3 && (el.querySelector('#hypBack').value.trim().length >= 10);
+   document.getElementById('nextBtn').disabled = !ok;
+  };
+  el.querySelectorAll('.likert').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+   L[g.dataset.k] = +b.dataset.n; modData.likert = L; saveMod();
+   g.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); check();
+  }));
+  el.querySelector('#hypBack').addEventListener('input', check);
+  check();
+}
+function finishModule(){
+  modData.hypBack = (document.getElementById('hypBack') || {}).value || modData.hypBack;
+  modData.unclear = (document.getElementById('unclear') || {}).value || modData.unclear;
+  saveMod();
+  log('reflection', {hypothesis: modData.hypothesis, hypBack: modData.hypBack, likert: modData.likert, unclear: modData.unclear});
+  log('module_complete', {quizScore: modData.quizScore, calcAttempts: modData.calcAttempts || 0});
+  progress[state.module] = {done:true, score: modData.quizScore}; store.set('geo10_progress', progress);
+  flush();
+  $app.innerHTML = `<div class="card" style="text-align:center"><h1>Жарайсың! 🎉</h1>
+   <p>§${state.module} модулі аяқталды. Тест нәтижесі: <b>${modData.quizScore} / ${mod.quiz.length}</b>.</p>
+   <button class="btn primary" onclick="go('home')">Зерттеу картасына оралу</button></div>`;
+}
+
+// ---------- 11. Диагностикалық тест ----------
+function viewTest(arg){
+  const [sec, mode] = arg.split('|'); setAccent(sec);
+  const T = TESTS[sec]; const ans = {};
+  const s = SECTIONS.find(x => x.id === sec);
+  $app.innerHTML = `<p class="small muted"><a href="#" onclick="go('home');return false">← Зерттеу картасы</a></p>
+   <h1>${sec} бөлім. ${s.title}: ${mode === 'pre' ? 'бастапқы' : 'қорытынды'} тест</h1>
+   <p class="muted">${mode === 'pre' ? 'Бөлімді бастамас бұрын біліміңді тексер. Бағаға әсер етпейді — бұл сенің бастапқы нүктең.' : 'Бөлімнен кейін не өзгергенін көрейік.'}</p>
+   <div class="card">${T.map((q, qi) => `<div style="margin-bottom:14px"><b>${qi + 1}. ${esc(q.q)}</b>
+     ${q.o.map((o, oi) => `<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div>`).join('')}
+   <button class="btn primary" id="fin" disabled>Аяқтау</button><div id="res"></div></div>`;
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+   const qi = +b.dataset.q; ans[qi] = +b.dataset.o;
+   $app.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x => x.style.borderColor = x === b ? 'var(--accent)' : '');
+   if(Object.keys(ans).length === T.length) document.getElementById('fin').disabled = false;
+  });
+  document.getElementById('fin').onclick = () => {
+   const score = T.filter((q, i) => ans[i] === q.a).length;
+   store.set(`geo10_test_${student.code}_${sec}_${mode}`, {score, ts: Date.now()});
+   log('test', {section: sec, mode, score, of: T.length, answers: T.map((q, i) => ans[i] === q.a ? 1 : 0)});
+   flush();
+   const pre = store.get(`geo10_test_${student.code}_${sec}_pre`, null);
+   document.getElementById('res').innerHTML = `<p><b>Нәтиже: ${score} / ${T.length}</b>${mode === 'post' && pre ? ` · Бастапқы тест: ${pre.score} / ${T.length} · Өзгеріс: ${score - pre.score >= 0 ? '+' : ''}${score - pre.score}` : ''}</p>
+     <button class="btn" onclick="go('home')">Зерттеу картасына</button>`;
+   document.getElementById('fin').disabled = true;
+  };
+}
+
+// ---------- 12. Қызығушылық сауалнамасы ----------
+function viewSurvey(mode){
+  setAccent('V'); const L = {};
+  $app.innerHTML = `<h1>${mode === 'pre' ? 'Бастапқы' : 'Қорытынды'} сауалнама</h1>
+   <p class="muted">Шынайы жауап бер — дұрыс не бұрыс жауап жоқ. 1 — мүлде келіспеймін, 5 — толық келісемін.</p>
+   <div class="card">${SURVEY.map((s, i) => `<h3>${i + 1}. ${s}</h3><div class="likert" data-k="${i}">${[1,2,3,4,5].map(n => `<button data-n="${n}">${n}</button>`).join('')}</div>`).join('')}
+   <button class="btn primary" id="fin" disabled>Сақтау</button></div>`;
+  $app.querySelectorAll('.likert').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+   L[g.dataset.k] = +b.dataset.n; g.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+   if(Object.keys(L).length === SURVEY.length) document.getElementById('fin').disabled = false;
+  }));
+  document.getElementById('fin').onclick = () => {
+   store.set(`geo10_survey_${mode}_${student.code}`, L);
+   log('survey', {mode, answers: SURVEY.map((s, i) => L[i])}); flush();
+   go('home');
+  };
+}
+
+// ---------- 13. Мұғалім панелі ----------
+let teacherOk = false;
+function viewTeacher(){
+  setAccent('V');
+  if(!teacherOk){
+   $app.innerHTML = `<div class="card" style="max-width:420px;margin:40px auto"><h2>Мұғалім панелі</h2>
+     <input type="password" id="pin" placeholder="PIN код"><div class="nav"><button class="btn" onclick="go(student?'home':'login')">Артқа</button><button class="btn primary" id="ok">Кіру</button></div></div>`;
+   document.getElementById('ok').onclick = () => {
+    if(document.getElementById('pin').value === config.pin){ teacherOk = true; viewTeacher(); } else alertBox('PIN қате');
+   };
+   return;
+  }
+  const L = allLogs;
+  const studs = new Set(L.map(e => e.student).filter(Boolean));
+  const byMod = {};
+  L.filter(e => e.type === 'quiz_done').forEach(e => { const d = JSON.parse(e.data); (byMod[e.module] = byMod[e.module] || []).push(d.score); });
+  const tests = {};
+  L.filter(e => e.type === 'test').forEach(e => { const d = JSON.parse(e.data); const k = d.section + '_' + d.mode; (tests[k] = tests[k] || []).push(d.score); });
+  const avg = a => a && a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2) : '—';
+  $app.innerHTML = `<h1>Мұғалім панелі</h1>
+   <div class="card"><h2>Баптаулар</h2>
+     <h3>Google Apps Script URL (/exec)</h3><input type="url" id="ep" value="${esc(config.endpoint)}" placeholder="https://script.google.com/macros/s/.../exec">
+     <h3>PIN код</h3><input type="text" id="pinNew" value="${esc(config.pin)}" style="max-width:200px">
+     <div class="row" style="margin-top:10px"><button class="btn primary" id="save">Сақтау</button><button class="btn" id="test">Байланысты тексеру</button><span id="st" class="small"></span></div>
+     <p class="small muted">Баптаулар осы браузерде сақталады. Сыныптағы барлық құрылғыда бірдей болуы үшін URL-ді DEFAULT_CONFIG ішіне жазып қойған дұрыс.</p></div>
+   <div class="card"><h2>Осы құрылғыдағы деректер</h2>
+     <p class="muted small">Толық деректер (барлық оқушы, барлық құрылғы) — Google Sheets кестесінде және почтаңа келетін есептерде.</p>
+     <p>Оқушылар: <b>${studs.size}</b> · Жазылған әрекеттер: <b>${L.length}</b> · Жіберілмеген: <b>${queue.length}</b></p>
+     <table><tr><th>Модуль</th><th>Аяқтағандар</th><th>Квиздің орташа балы</th></tr>
+     ${Object.keys(MODULES).map(m => `<tr><td>§${m}</td><td>${(byMod[m] || []).length}</td><td>${avg(byMod[m])} / 4</td></tr>`).join('')}</table>
+     <h3>Диагностикалық тест (pre → post)</h3>
+     <table><tr><th>Бөлім</th><th>Бастапқы</th><th>Қорытынды</th></tr>
+     ${['V','VI','VII'].map(s => `<tr><td>${s}</td><td>${avg(tests[s + '_pre'])} / 5</td><td>${avg(tests[s + '_post'])} / 5</td></tr>`).join('')}</table>
+     <div class="row" style="margin-top:12px"><button class="btn" id="csv">CSV жүктеу</button><button class="btn" id="clr">Осы құрылғыдағы деректерді өшіру</button></div></div>
+   <button class="btn" onclick="teacherOk=false;go(student?'home':'login')">Панельден шығу</button>`;
+  document.getElementById('save').onclick = () => {
+   config.endpoint = document.getElementById('ep').value.trim(); config.pin = document.getElementById('pinNew').value.trim() || '1234';
+   store.set('geo10_config', config); document.getElementById('st').textContent = 'Сақталды ✓';
+  };
+  document.getElementById('test').onclick = async () => {
+   const st = document.getElementById('st'); st.textContent = 'Тексерілуде...';
+   try{ const r = await fetch(document.getElementById('ep').value.trim() + '?action=ping'); const j = await r.json(); st.textContent = j.ok ? 'Байланыс бар ✓' : 'Жауап күтілгендей емес'; }
+   catch(e){ st.textContent = 'Байланыс жоқ. URL мен рұқсаттарды тексер.'; }
+  };
+  document.getElementById('csv').onclick = () => {
+   const cols = ['ts','student','cls','module','step','type','data','session'];
+   const csv = '﻿' + [cols.join(',')].concat(L.map(e => cols.map(c => '"' + String(e[c] ?? '').replace(/"/g, '""') + '"').join(','))).join('\n');
+   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'geo10_logs.csv'; a.click();
+  };
+  document.getElementById('clr').onclick = () => {
+   const b = document.getElementById('clr');
+   if(b.dataset.sure){ allLogs = []; store.set('geo10_logs', []); viewTeacher(); }
+   else { b.dataset.sure = '1'; b.textContent = 'Растау: өшіру (Sheets-ке әсер етпейді)'; }
+  };
+}
+
+// ---------- Іске қосу ----------
+go(student ? 'home' : 'login');
+</script>
+</body>
+</html>
